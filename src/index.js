@@ -2,6 +2,21 @@ import "./styles.css"
 
 const mainTodoLists = [];
 
+const displayController = (function (doc) {
+    const drawTodo = function (todo) {
+        const todoDiv = doc.createElement("div");
+        todoDiv.textContent = `${todo.title}: ${todo.description}`;
+        doc.querySelector(".main-todos-area").appendChild(todoDiv);
+    }
+
+    const drawTodos = function () {
+        doc.querySelector(".main-todos-area").textContent = "";
+        for (let i = 0; i < mainTodoLists.length; ++i)
+            drawTodo(mainTodoLists[i]);
+    }
+    return { drawTodos };
+})(document);
+
 class Todo {
     constructor(title, description, dueDate, priority, notes, labels) {
         this.title = title;
@@ -25,11 +40,11 @@ document.querySelector(".new-todo-dialog-bottom button[type=\"submit\"]").addEve
     e.preventDefault();
     const dialog = document.querySelector("dialog.new-todo-dialog");
     mainTodoLists.push(new Todo(document.querySelector("#title-input-dialog").value,
-        document.querySelector("#title-input-dialog").value,
         document.querySelector("#desc-input-dialog").value,
         document.querySelector("#date-input-dialog").value,
         document.querySelector("#priority-input-dialog").value,
         document.querySelector("#notes-input-dialog").value,
         ""));
+    displayController.drawTodos();
     dialog.close();
 });
