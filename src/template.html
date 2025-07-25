@@ -11,7 +11,7 @@
     <button class="new-todo">Add Todo</button>
     <form class="new-todo-form hidden">
         <div class="new-todo-form-top">
-            <input id="title-input" name="title-input" class="title-input" placeholder="Title">
+            <input id="title-input" name="title-input" class="title-input" placeholder="Title" required>
             <input id="desc-input" name="desc-input" class="desc-input" placeholder="Description">
             <input id="date-input" name="date-input" class="date-input" type="date" placeholder="Date">
             <select name="priority-input" id="priority-input">
@@ -25,14 +25,15 @@
             <textarea name="notes-input" id="notes-input" placeholder="Notes"></textarea>
         </div>
         <div class="new-todo-form-bottom">
-            <button type="submit">Submit</button>
+            <button type="button">Cancel</button>
+            <button type="submit" autofocus>Add Task</button>
         </div>
     </form>
 
-    <dialog>
-        <form class="new-todo-dialog hidden">
+    <dialog class="new-todo-dialog" closedby="any">
+        <form>
             <div class="new-todo-dialog-top">
-                <input id="title-input-dialog" name="title-input" class="title-input" placeholder="Title">
+                <input id="title-input-dialog" name="title-input" class="title-input" placeholder="Title" required>
                 <input id="desc-input-dialog" name="desc-input" class="desc-input" placeholder="Description">
                 <input id="date-input-dialog" name="date-input" class="date-input" type="date" placeholder="Date">
                 <select name="priority-input" id="priority-input-dialog">
@@ -43,10 +44,11 @@
                         <option value="4">4</option>
                     </optgroup>
                 </select>
-                <textarea name="notes-input" id="notes-input" placeholder="Notes"></textarea>
+                <textarea name="notes-input" id="notes-input-dialog" placeholder="Notes"></textarea>
             </div>
             <div class="new-todo-dialog-bottom">
-                <button type="submit">Submit</button>
+                <button type="button">Cancel</button>
+                <button type="submit" autofocus>Add Task</button>
             </div>
         </form>
     </dialog>
