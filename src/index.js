@@ -1,6 +1,6 @@
 import "./styles.css"
 
-const mainTodoLists = [];
+const projects = [{ title: "Main", array: [] }];
 
 const displayController = (function (doc) {
     const drawTodo = function (todo) {
@@ -23,8 +23,8 @@ const displayController = (function (doc) {
 
     const drawTodos = function () {
         doc.querySelector(".main-todos-area").textContent = "";
-        for (let i = 0; i < mainTodoLists.length; ++i)
-            drawTodo(mainTodoLists[i]);
+        for (let i = 0; i < projects[0].array.length; ++i)
+            drawTodo(projects[0].array[i]);
     }
     return { drawTodos };
 })(document);
@@ -51,7 +51,7 @@ document.querySelector(".new-todo-dialog-bottom button[type=\"button\"]").addEve
 document.querySelector(".new-todo-dialog-bottom button[type=\"submit\"]").addEventListener("click", (e) => {
     e.preventDefault();
     const dialog = document.querySelector("dialog.new-todo-dialog");
-    mainTodoLists.push(new Todo(document.querySelector("#title-input-dialog").value,
+    projects[0].array.push(new Todo(document.querySelector("#title-input-dialog").value,
         document.querySelector("#desc-input-dialog").value,
         document.querySelector("#date-input-dialog").value,
         document.querySelector("#priority-input-dialog").value,
