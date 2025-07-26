@@ -1,10 +1,10 @@
 import "./styles.css"
 
-const projects = [{ title: "Main", array: [] }];
+const projects = { "Main": [] };
 
 const displayController = (function (doc) {
-    const drawTodo = function (todoNum) {
-        const todo = projects[0].array[todoNum]
+    const drawTodo = function (project, todoNum) {
+        const todo = projects[project][todoNum]
         const todoDiv = doc.createElement("div");
         const heading = doc.createElement("div");
         const description = doc.createElement("div");
@@ -24,7 +24,7 @@ const displayController = (function (doc) {
         date.classList.add("todo-date");
         doneButton.classList.add("done-button");
         doneButton.addEventListener("click", () => {
-            projects[0].array.splice(todoNum, 1);
+            projects[project].splice(todoNum, 1);
             todoDiv.remove();
         });
         doc.querySelector(".main-todos-area").appendChild(todoDiv);
@@ -32,8 +32,8 @@ const displayController = (function (doc) {
 
     const drawTodos = function () {
         doc.querySelector(".main-todos-area").textContent = "";
-        for (let i = 0; i < projects[0].array.length; ++i)
-            drawTodo(i);
+        for (let i = 0; i < projects["Main"].length; ++i)
+            drawTodo("Main", i);
     }
     return { drawTodos };
 })(document);
@@ -60,7 +60,7 @@ document.querySelector(".new-todo-dialog-bottom button[type=\"button\"]").addEve
 document.querySelector(".new-todo-dialog-bottom button[type=\"submit\"]").addEventListener("click", (e) => {
     e.preventDefault();
     const dialog = document.querySelector("dialog.new-todo-dialog");
-    projects[0].array.push(new Todo(document.querySelector("#title-input-dialog").value,
+    projects["Main"].push(new Todo(document.querySelector("#title-input-dialog").value,
         document.querySelector("#desc-input-dialog").value,
         document.querySelector("#date-input-dialog").value,
         document.querySelector("#priority-input-dialog").value,
