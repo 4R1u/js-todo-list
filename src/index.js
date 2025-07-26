@@ -3,14 +3,18 @@ import "./styles.css"
 const projects = [{ title: "Main", array: [] }];
 
 const displayController = (function (doc) {
-    const drawTodo = function (todo) {
+    const drawTodo = function (todoNum) {
+        const todo = projects[0].array[todoNum]
         const todoDiv = doc.createElement("div");
         const heading = doc.createElement("div");
         const description = doc.createElement("div");
         const date = doc.createElement("div");
+        const doneButton = doc.createElement("button");
         heading.textContent = todo.title;
         description.textContent = todo.description;
         date.textContent = todo.dueDate;
+        doneButton.textContent = "Complete";
+        todoDiv.appendChild(doneButton);
         todoDiv.appendChild(heading);
         todoDiv.appendChild(description);
         todoDiv.appendChild(date);
@@ -18,13 +22,18 @@ const displayController = (function (doc) {
         heading.classList.add("todo-heading");
         description.classList.add("todo-desc");
         date.classList.add("todo-date");
+        doneButton.classList.add("done-button");
+        doneButton.addEventListener("click", () => {
+            projects[0].array.splice(todoNum, 1);
+            todoDiv.remove();
+        });
         doc.querySelector(".main-todos-area").appendChild(todoDiv);
     }
 
     const drawTodos = function () {
         doc.querySelector(".main-todos-area").textContent = "";
         for (let i = 0; i < projects[0].array.length; ++i)
-            drawTodo(projects[0].array[i]);
+            drawTodo(i);
     }
     return { drawTodos };
 })(document);
