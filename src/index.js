@@ -7,13 +7,17 @@ const displayController = (function (doc) {
         const todoDiv = doc.createElement("div");
         const heading = doc.createElement("div");
         const description = doc.createElement("div");
+        const date = doc.createElement("div");
         heading.textContent = todo.title;
         description.textContent = todo.description;
+        date.textContent = todo.dueDate;
         todoDiv.appendChild(heading);
         todoDiv.appendChild(description);
+        todoDiv.appendChild(date);
         todoDiv.classList.add("todo");
         heading.classList.add("todo-heading");
         description.classList.add("todo-desc");
+        date.classList.add("todo-date");
         doc.querySelector(".main-todos-area").appendChild(todoDiv);
     }
 
