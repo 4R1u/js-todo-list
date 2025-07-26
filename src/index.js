@@ -5,7 +5,15 @@ const mainTodoLists = [];
 const displayController = (function (doc) {
     const drawTodo = function (todo) {
         const todoDiv = doc.createElement("div");
-        todoDiv.textContent = `${todo.title}: ${todo.description}`;
+        const heading = doc.createElement("div");
+        const description = doc.createElement("div");
+        heading.textContent = todo.title;
+        description.textContent = todo.description;
+        todoDiv.appendChild(heading);
+        todoDiv.appendChild(description);
+        todoDiv.classList.add("todo");
+        heading.classList.add("todo-heading");
+        description.classList.add("todo-desc");
         doc.querySelector(".main-todos-area").appendChild(todoDiv);
     }
 
