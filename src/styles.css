@@ -1,8 +1,19 @@
+:root {
+    --sidebar-color: snow;
+}
+
 body {
     padding: 0;
     margin: 0;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
 }
 
 .hidden {
     display: none;
+}
+
+.sidebar {
+    background-color: var(--sidebar-color);
 }
