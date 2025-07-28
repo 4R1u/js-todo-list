@@ -30,12 +30,22 @@ const displayController = (function (doc) {
         doc.querySelector(".main-todos-area").appendChild(todoDiv);
     }
 
+    const drawProjectLinks = function () {
+        const sidebarArea = doc.querySelector('.sidebar-projects');
+        for (let project in projects) {
+            const projectTitle = doc.createElement('button');
+            projectTitle.classList.add("project-title");
+            projectTitle.textContent = project;
+            sidebarArea.appendChild(projectTitle);
+        }
+    }
+
     const drawTodos = function () {
         doc.querySelector(".main-todos-area").textContent = "";
         for (let i = 0; i < projects["Main"].length; ++i)
             drawTodo("Main", i);
     }
-    return { drawTodos };
+    return { drawTodos, drawProjectLinks };
 })(document);
 
 class Todo {
@@ -69,3 +79,5 @@ document.querySelector(".new-todo-dialog-bottom button[type=\"submit\"]").addEve
     displayController.drawTodos();
     dialog.close();
 });
+
+displayController.drawProjectLinks();
