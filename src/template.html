@@ -10,7 +10,10 @@
 <body>
     <div class="sidebar">
         <button class="new-todo">Add Todo</button>
-        <button class="my-projects">Projects</button>
+        <div class="my-projects">
+            <span class="my-projects-text">Projects</span>
+            <span class="add-project">+</span>
+        </div>
         <div class="sidebar-projects"></div>
     </div>
     <div class="main">
@@ -32,7 +35,7 @@
             </div>
             <div class="new-todo-form-bottom">
                 <button type="button">Cancel</button>
-                <button type="submit" autofocus>Add Task</button>
+                <button type="submit" autofocus>Add Todo</button>
             </div>
         </form>
 
@@ -55,7 +58,20 @@
                 </div>
                 <div class="new-todo-dialog-bottom">
                     <button type="button">Cancel</button>
-                    <button type="submit" autofocus>Add Task</button>
+                    <button type="submit" autofocus>Add Todo</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog class="new-project-dialog" closedby="any">
+            <form>
+                <div class="new-project-dialog-top">
+                    <label for="new-project-name-input-dialog">Name</label>
+                    <input id="new-project-name-input-dialog" name="new-project-name-input" class="new-project-name-input" required>
+                </div>
+                <div class="new-project-dialog-bottom">
+                    <button type="button">Cancel</button>
+                    <button type="submit" autofocus>Add Project</button>
                 </div>
             </form>
         </dialog>

@@ -32,6 +32,7 @@ const displayController = (function (doc) {
 
     const drawProjectLinks = function () {
         const sidebarArea = doc.querySelector('.sidebar-projects');
+        sidebarArea.textContent = "";
         for (let project in projects) {
             const projectTitle = doc.createElement('button');
             projectTitle.classList.add("project-title");
@@ -77,6 +78,24 @@ document.querySelector(".new-todo-dialog-bottom button[type=\"submit\"]").addEve
         document.querySelector("#notes-input-dialog").value,
         ""));
     displayController.drawTodos();
+    dialog.close();
+});
+
+document.querySelector(".add-project").addEventListener("click", () => {
+    document.querySelector("dialog.new-project-dialog").showModal();
+});
+
+document.querySelector(".new-project-dialog-bottom button[type=\"button\"]").addEventListener("click", () => {
+    document.querySelector("dialog.new-project-dialog").close();
+});
+
+document.querySelector(".new-project-dialog-bottom button[type=\"submit\"]").addEventListener("click", (e) => {
+    e.preventDefault();
+    const dialog = document.querySelector("dialog.new-project-dialog");
+    if (undefined == projects[document.querySelector("#new-project-name-input-dialog").value])
+        projects[document.querySelector("#new-project-name-input-dialog").value] = [];
+    displayController.drawTodos();
+    displayController.drawProjectLinks();
     dialog.close();
 });
 
