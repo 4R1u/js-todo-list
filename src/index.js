@@ -38,13 +38,16 @@ const displayController = (function (doc) {
             projectTitle.classList.add("project-title");
             projectTitle.textContent = project;
             sidebarArea.appendChild(projectTitle);
+            projectTitle.addEventListener("click", () => {
+                drawTodos(project);
+            });
         }
     }
 
-    const drawTodos = function () {
+    const drawTodos = function (project) {
         doc.querySelector(".main-todos-area").textContent = "";
-        for (let i = 0; i < projects["Main"].length; ++i)
-            drawTodo("Main", i);
+        for (let i = 0; i < projects[project].length; ++i)
+            drawTodo(project, i);
     }
     return { drawTodos, drawProjectLinks };
 })(document);
@@ -77,7 +80,7 @@ document.querySelector(".new-todo-dialog-bottom button[type=\"submit\"]").addEve
         document.querySelector("#priority-input-dialog").value,
         document.querySelector("#notes-input-dialog").value,
         ""));
-    displayController.drawTodos();
+    displayController.drawTodos("Main");
     dialog.close();
 });
 
@@ -94,7 +97,7 @@ document.querySelector(".new-project-dialog-bottom button[type=\"submit\"]").add
     const dialog = document.querySelector("dialog.new-project-dialog");
     if (undefined == projects[document.querySelector("#new-project-name-input-dialog").value])
         projects[document.querySelector("#new-project-name-input-dialog").value] = [];
-    displayController.drawTodos();
+    displayController.drawTodos("Main");
     displayController.drawProjectLinks();
     dialog.close();
 });
