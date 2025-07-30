@@ -34,8 +34,11 @@
                 <textarea name="notes-input" id="notes-input" placeholder="Notes"></textarea>
             </div>
             <div class="new-todo-form-bottom">
-                <button type="button">Cancel</button>
-                <button type="submit" autofocus>Add Todo</button>
+                <select name="todo-project" id="todo-project" class="todo-project"></select>
+                <div class="cancel-and-submit-buttons">
+                    <button type="button">Cancel</button>
+                    <button type="submit" autofocus>Add Todo</button>
+                </div>
             </div>
         </form>
 
@@ -57,8 +60,11 @@
                     <textarea name="notes-input" id="notes-input-dialog" placeholder="Notes"></textarea>
                 </div>
                 <div class="new-todo-dialog-bottom">
-                    <button type="button">Cancel</button>
-                    <button type="submit" autofocus>Add Todo</button>
+                    <select name="todo-project" id="todo-project-dialog" class="todo-project"></select>
+                    <div class="cancel-and-submit-buttons">
+                        <button type="button">Cancel</button>
+                        <button type="submit" autofocus>Add Todo</button>
+                    </div>
                 </div>
             </form>
         </dialog>
@@ -67,11 +73,14 @@
             <form>
                 <div class="new-project-dialog-top">
                     <label for="new-project-name-input-dialog">Name</label>
-                    <input id="new-project-name-input-dialog" name="new-project-name-input" class="new-project-name-input" required>
+                    <input id="new-project-name-input-dialog" name="new-project-name-input"
+                        class="new-project-name-input" required>
                 </div>
                 <div class="new-project-dialog-bottom">
-                    <button type="button">Cancel</button>
-                    <button type="submit" autofocus>Add Project</button>
+                    <div class="cancel-and-submit-buttons">
+                        <button type="button">Cancel</button>
+                        <button type="submit" autofocus>Add Project</button>
+                    </div>
                 </div>
             </form>
         </dialog>

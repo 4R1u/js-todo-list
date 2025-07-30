@@ -3,6 +3,10 @@ import "./styles.css"
 const projects = { "Main": [] };
 
 const displayController = (function (doc) {
+    let currentProject = "Main";
+
+    const getCurrentProject = () => currentProject;
+
     const drawTodo = function (project, todoNum) {
         const todo = projects[project][todoNum]
         const todoDiv = doc.createElement("div");
@@ -45,11 +49,16 @@ const displayController = (function (doc) {
     }
 
     const drawTodos = function (project) {
-        doc.querySelector(".main-todos-area").textContent = "";
+        currentProject = project;
+        const mainTodosArea = doc.querySelector(".main-todos-area");
+        mainTodosArea.textContent = "";
+        const h1 = doc.createElement("h1");
+        h1.textContent = project;
+        mainTodosArea.appendChild(h1);
         for (let i = 0; i < projects[project].length; ++i)
             drawTodo(project, i);
     }
-    return { drawTodos, drawProjectLinks };
+    return { drawTodos, drawProjectLinks, getCurrentProject };
 })(document);
 
 class Todo {
@@ -64,6 +73,14 @@ class Todo {
 };
 
 document.querySelector(".new-todo").addEventListener("click", () => {
+    const select = document.querySelector("select#todo-project-dialog");
+    select.textContent = "";
+    for (let project in projects) {
+        const projectOpt = document.createElement("option");
+        projectOpt.textContent = project;
+        projectOpt.value = project;
+        select.appendChild(projectOpt);
+    }
     document.querySelector("dialog.new-todo-dialog").showModal();
 });
 
@@ -74,13 +91,14 @@ document.querySelector(".new-todo-dialog-bottom button[type=\"button\"]").addEve
 document.querySelector(".new-todo-dialog-bottom button[type=\"submit\"]").addEventListener("click", (e) => {
     e.preventDefault();
     const dialog = document.querySelector("dialog.new-todo-dialog");
-    projects["Main"].push(new Todo(document.querySelector("#title-input-dialog").value,
-        document.querySelector("#desc-input-dialog").value,
-        document.querySelector("#date-input-dialog").value,
-        document.querySelector("#priority-input-dialog").value,
-        document.querySelector("#notes-input-dialog").value,
-        ""));
-    displayController.drawTodos("Main");
+    projects[document.querySelector("select#todo-project-dialog").value].push(
+        new Todo(document.querySelector("#title-input-dialog").value,
+            document.querySelector("#desc-input-dialog").value,
+            document.querySelector("#date-input-dialog").value,
+            document.querySelector("#priority-input-dialog").value,
+            document.querySelector("#notes-input-dialog").value,
+            ""));
+    displayController.drawTodos(displayController.getCurrentProject());
     dialog.close();
 });
 
@@ -97,7 +115,7 @@ document.querySelector(".new-project-dialog-bottom button[type=\"submit\"]").add
     const dialog = document.querySelector("dialog.new-project-dialog");
     if (undefined == projects[document.querySelector("#new-project-name-input-dialog").value])
         projects[document.querySelector("#new-project-name-input-dialog").value] = [];
-    displayController.drawTodos("Main");
+    displayController.drawTodos(document.querySelector("#new-project-name-input-dialog").value);
     displayController.drawProjectLinks();
     dialog.close();
 });
