@@ -118,3 +118,5 @@ document.querySelector(".new-project-dialog-bottom button[type=\"submit\"]").add
 });
 
 displayController.drawProjectLinks();
+
+displayController.drawTodos("Main");
