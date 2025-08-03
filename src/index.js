@@ -62,13 +62,11 @@ const displayController = (function (doc) {
 })(document);
 
 class Todo {
-    constructor(title, description, dueDate, priority, notes, labels) {
+    constructor(title, description, dueDate, priority) {
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
-        this.notes = notes;
-        this.labels = labels;
     }
 };
 
@@ -95,9 +93,8 @@ document.querySelector(".new-todo-dialog-bottom button[type=\"submit\"]").addEve
         new Todo(document.querySelector("#title-input-dialog").value,
             document.querySelector("#desc-input-dialog").value,
             document.querySelector("#date-input-dialog").value,
-            document.querySelector("#priority-input-dialog").value,
-            document.querySelector("#notes-input-dialog").value,
-            ""));
+            document.querySelector("#priority-input-dialog").value
+        ));
     displayController.drawTodos(displayController.getCurrentProject());
     dialog.close();
 });
