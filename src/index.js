@@ -27,9 +27,18 @@ const displayController = (function (doc) {
         description.classList.add("todo-desc");
         date.classList.add("todo-date");
         doneButton.classList.add("done-button");
-        doneButton.addEventListener("click", () => {
+        todoDiv.dataset.project = project;
+        todoDiv.dataset.index = todoNum;
+        doneButton.addEventListener("click", (e) => {
+            e.preventDefault();
             projects[project].splice(todoNum, 1);
-            todoDiv.remove();
+            drawTodos(currentProject);
+            e.stopPropagation();
+        });
+        todoDiv.addEventListener("click", (e) => {
+            e.preventDefault();
+            drawRenameDialog(project, todoNum);
+            e.stopPropagation();
         });
         doc.querySelector(".main-todos-area").appendChild(todoDiv);
     }
@@ -42,8 +51,10 @@ const displayController = (function (doc) {
             projectTitle.classList.add("project-title");
             projectTitle.textContent = project;
             sidebarArea.appendChild(projectTitle);
-            projectTitle.addEventListener("click", () => {
+            projectTitle.addEventListener("click", (e) => {
+                e.preventDefault();
                 drawTodos(project);
+                e.stopPropagation();
             });
         }
     }
@@ -58,7 +69,35 @@ const displayController = (function (doc) {
         for (let i = 0; i < projects[project].length; ++i)
             drawTodo(project, i);
     }
-    return { drawTodos, drawProjectLinks, getCurrentProject };
+
+    const drawRenameDialog = function (project, index) {
+        const todo = projects[project][index];
+        doc.querySelectorAll(".rename-dialog-priority option").forEach((element) => { element.removeAttribute("selected") });
+        doc.querySelector(`#rename-dialog-priority option:nth-child(${todo.priority})`).setAttribute("selected", "");
+        doc.querySelector(".todo-dialog-project").textContent = currentProject;
+        doc.querySelector("#rename-dialog-title").value = todo.title;
+        doc.querySelector("#rename-dialog-desc").value = todo.description;
+        doc.querySelector("#rename-dialog-date").value = todo.dueDate;
+        var dialog = doc.querySelector("dialog.todo-dialog");
+        dialog.dataset.project = project;
+        dialog.dataset.index = index;
+        dialog.showModal();
+    }
+
+    const applyRenameDialog = function (e) {
+        e.preventDefault();
+        var dialog = doc.querySelector("dialog.todo-dialog");
+        const todo = projects[dialog.dataset.project][dialog.dataset.index];
+        todo.title = doc.querySelector("#rename-dialog-title").value;
+        todo.description = doc.querySelector("#rename-dialog-desc").value;
+        todo.dueDate = doc.querySelector("#rename-dialog-date").value;
+        todo.priority = doc.querySelector("#rename-dialog-priority").value;
+        drawTodos(currentProject);
+        doc.querySelector("dialog.todo-dialog").close();
+        e.stopPropagation();
+    }
+
+    return { drawTodos, drawProjectLinks, getCurrentProject, drawRenameDialog, applyRenameDialog };
 })(document);
 
 class Todo {
@@ -70,7 +109,8 @@ class Todo {
     }
 };
 
-document.querySelector(".new-todo").addEventListener("click", () => {
+document.querySelector(".new-todo").addEventListener("click", (e) => {
+    e.preventDefault();
     const select = document.querySelector("select#todo-project-dialog");
     select.textContent = "";
     for (let project in projects) {
@@ -80,10 +120,13 @@ document.querySelector(".new-todo").addEventListener("click", () => {
         select.appendChild(projectOpt);
     }
     document.querySelector("dialog.new-todo-dialog").showModal();
+    e.stopPropagation();
 });
 
-document.querySelector(".new-todo-dialog-bottom button[type=\"button\"]").addEventListener("click", () => {
+document.querySelector(".new-todo-dialog-bottom button[type=\"button\"]").addEventListener("click", (e) => {
+    e.preventDefault();
     document.querySelector("dialog.new-todo-dialog").close();
+    e.stopPropagation();
 });
 
 document.querySelector(".new-todo-dialog-bottom button[type=\"submit\"]").addEventListener("click", (e) => {
@@ -97,14 +140,19 @@ document.querySelector(".new-todo-dialog-bottom button[type=\"submit\"]").addEve
         ));
     displayController.drawTodos(displayController.getCurrentProject());
     dialog.close();
+    e.stopPropagation();
 });
 
-document.querySelector(".add-project").addEventListener("click", () => {
+document.querySelector(".add-project").addEventListener("click", (e) => {
+    e.preventDefault();
     document.querySelector("dialog.new-project-dialog").showModal();
+    e.stopPropagation();
 });
 
-document.querySelector(".new-project-dialog-bottom button[type=\"button\"]").addEventListener("click", () => {
+document.querySelector(".new-project-dialog-bottom button[type=\"button\"]").addEventListener("click", (e) => {
+    e.preventDefault();
     document.querySelector("dialog.new-project-dialog").close();
+    e.stopPropagation();
 });
 
 document.querySelector(".new-project-dialog-bottom button[type=\"submit\"]").addEventListener("click", (e) => {
@@ -115,8 +163,11 @@ document.querySelector(".new-project-dialog-bottom button[type=\"submit\"]").add
     displayController.drawTodos(document.querySelector("#new-project-name-input-dialog").value);
     displayController.drawProjectLinks();
     dialog.close();
+    e.stopPropagation();
 });
 
 displayController.drawProjectLinks();
 
 displayController.drawTodos("Main");
+
+document.querySelector(".todo-dialog-close").addEventListener("click", displayController.applyRenameDialog);

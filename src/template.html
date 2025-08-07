@@ -67,6 +67,30 @@
             </form>
         </dialog>
 
+        <dialog class="todo-dialog" closedby="any">
+            <div class="todo-dialog-header">
+                <div class="todo-dialog-project">Main</div>
+                <button type="button" class="todo-dialog-close">Apply</button>
+            </div>
+            <form>
+                <div class="todo-dialog-body">
+                    <input type="text" name="rename-dialog-title" id="rename-dialog-title">
+                    <input type="text" name="rename-dialog-desc" id="rename-dialog-desc">
+                </div>
+                <div class="todo-dialog-sidebar">
+                    <input type="datetime-local" name="rename-dialog-date" id="rename-dialog-date">
+                    <select name="rename-dialog-priority" id="rename-dialog-priority">
+                        <optgroup label="priority-input">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </form>
+        </dialog>
+
         <dialog class="new-project-dialog" closedby="any">
             <form>
                 <div class="new-project-dialog-top">
