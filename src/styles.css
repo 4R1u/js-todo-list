@@ -1,7 +1,9 @@
 :root {
     --sidebar-color: snow;
     --button-color: red;
+    --button-color-hover: firebrick;
     --secondary-button-color: whitesmoke;
+    --secondary-button-color-hover: lightgray;
 }
 
 body {
@@ -31,6 +33,12 @@ body {
 button {
     border: none;
     border-radius: 5px;
+    background-color: var(--secondary-button-color);
+}
+
+button:hover,
+button:focus {
+    background-color: var(--secondary-button-color-hover);
 }
 
 .new-todo,
@@ -38,4 +46,13 @@ button {
 .current-project {
     background-color: var(--button-color);
     color: white;
+}
+
+.new-todo:hover,
+.cancel-and-submit-buttons button:nth-child(2):hover,
+.current-project:hover,
+.new-todo:focus,
+.cancel-and-submit-buttons button:nth-child(2):focus,
+.current-project:focus {
+    background-color: var(--button-color-hover);
 }
