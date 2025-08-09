@@ -1,5 +1,7 @@
 :root {
     --sidebar-color: snow;
+    --button-color: red;
+    --secondary-button-color: whitesmoke;
 }
 
 body {
@@ -14,6 +16,26 @@ body {
     display: none;
 }
 
-.sidebar {
+.sidebar,
+.todo-dialog-sidebar {
     background-color: var(--sidebar-color);
+}
+
+.title-input,
+.desc-input,
+.title-input-dialog,
+.desc-input-dialog {
+    width: 100%;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+}
+
+.new-todo,
+.cancel-and-submit-buttons button:nth-child(2),
+.current-project {
+    background-color: var(--button-color);
+    color: white;
 }
