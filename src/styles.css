@@ -92,6 +92,12 @@ input {
     height: 2.25em;
 }
 
+select,
+button {
+    height: 3em;
+    padding: 10px;
+}
+
 .title-input {
     font-size: 2em;
     font-weight: bold;
