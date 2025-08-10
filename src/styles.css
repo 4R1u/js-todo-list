@@ -106,3 +106,27 @@ button {
     font-size: 2em;
     font-weight: bold;
 }
+
+.todo-dialog {
+    padding: 0;
+    border: none;
+}
+
+
+.todo-dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid black;
+    padding: 10px;
+}
+
+.todo-dialog form {
+    display: grid;
+    grid-template-columns: auto auto;
+}
+
+.todo-dialog-body,
+.todo-dialog-sidebar {
+    padding: 20px;
+}
