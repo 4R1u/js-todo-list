@@ -24,6 +24,10 @@ body {
     background-color: var(--sidebar-color);
 }
 
+.sidebar {
+    padding: 15px;
+}
+
 .title-input,
 .desc-input,
 .title-input-dialog,
