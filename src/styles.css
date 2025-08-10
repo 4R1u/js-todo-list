@@ -56,3 +56,42 @@ button:focus {
 .current-project:focus {
     background-color: var(--button-color-hover);
 }
+
+dialog {
+    border: none;
+    border-radius: 10px;
+}
+
+dialog.new-todo-dialog {
+    box-shadow: 0px 10px 50px;
+    padding: 0;
+    width: 600px;
+}
+
+dialog.new-todo-dialog form {
+    display: grid;
+    grid-template: auto auto / 1fr;
+}
+
+.new-todo-dialog form>div {
+    padding: 20px;
+}
+
+.new-todo-dialog-bottom {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid black;
+}
+
+dialog.new-todo-dialog:open::backdrop {
+    background-color: transparent;
+}
+
+input {
+    height: 2.25em;
+}
+
+.title-input {
+    font-size: 2em;
+    font-weight: bold;
+}

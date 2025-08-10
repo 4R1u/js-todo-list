@@ -44,12 +44,14 @@
         <dialog class="new-todo-dialog" closedby="any">
             <form>
                 <div class="new-todo-dialog-top">
-                    <input id="title-input-dialog" name="title-input" class="title-input" placeholder="Title" required>
-                    <input id="desc-input-dialog" name="desc-input" class="desc-input" placeholder="Description">
+                    <input type="text" id="title-input-dialog" name="title-input" class="title-input" placeholder="Title" required>
+                    <input type="text" id="desc-input-dialog" name="desc-input" class="desc-input" placeholder="Description">
+                    <label for="date-input-dialog">Date and Time</label>
                     <input id="date-input-dialog" name="date-input" class="date-input" type="datetime-local"
                         placeholder="Date and Time">
+                    <label for="priority-input-dialog">Priority</label>
                     <select name="priority-input" id="priority-input-dialog">
-                        <optgroup label="priority-input">
+                        <optgroup label="Priority">
                             <option value="1">1</option>
                             <option value="2">2</option>
                             <option value="3">3</option>
