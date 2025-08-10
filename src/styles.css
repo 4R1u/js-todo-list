@@ -13,6 +13,7 @@ body {
     grid-template-columns: 280px 1fr;
     min-height: 100vh;
     font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    box-sizing: border-box;
 }
 
 .hidden {
@@ -129,4 +130,11 @@ button {
 .todo-dialog-body,
 .todo-dialog-sidebar {
     padding: 20px;
+}
+
+.sidebar-projects button {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    text-align: left;
 }
