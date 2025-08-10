@@ -138,3 +138,12 @@ button {
     margin-top: 15px;
     text-align: left;
 }
+
+.main-todos-area {
+    padding: 15px;
+}
+
+.todo {
+    margin-top: 15px;
+    border-bottom: 1px solid lightgray;
+}
