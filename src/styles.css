@@ -54,8 +54,8 @@ button:focus {
     color: white;
 }
 
-.sidebar-projects>button.current-project,
-.sidebar-projects>button.current-project:focus {
+.sidebar-projects button.current-project,
+.sidebar-projects button.current-project:focus {
     background-color: var(--button-color-light);
     color: black;
 }
@@ -138,11 +138,17 @@ button {
     padding: 20px;
 }
 
-.sidebar-projects button {
+.project-row {
     display: block;
+    display: flex;
     width: 100%;
     margin-top: 15px;
+    justify-content: space-between;
+}
+
+.sidebar-projects button {
     text-align: left;
+    align-self: stretch;
 }
 
 .main-todos-area {

@@ -48,10 +48,11 @@ const displayController = (function (doc) {
         const sidebarArea = doc.querySelector('.sidebar-projects');
         sidebarArea.textContent = "";
         for (let project in projects) {
+            const projectRow = doc.createElement("div");
+            projectRow.classList.add("project-row");
             const projectTitle = doc.createElement('button');
             projectTitle.classList.add("project-title");
             projectTitle.textContent = project;
-            sidebarArea.appendChild(projectTitle);
             projectTitle.addEventListener("click", (e) => {
                 e.preventDefault();
                 doc.querySelectorAll(".project-title").forEach((i) => {
@@ -62,6 +63,26 @@ const displayController = (function (doc) {
                 drawTodos(project);
                 e.stopPropagation();
             });
+            const deleteButton = doc.createElement("button");
+            deleteButton.classList.add("project-delete-button");
+            deleteButton.textContent = "Delete";
+            deleteButton.addEventListener("click", (e) => {
+                e.preventDefault();
+                if (project == "Main") {
+                    e.stopPropagation();
+                    return;
+                }
+                delete projects[project];
+                if (currentProject == project)
+                    drawTodos("Main");
+                drawProjectLinks();
+                e.stopPropagation();
+            })
+            if (project == currentProject)
+                projectTitle.classList.add("current-project");
+            projectRow.appendChild(projectTitle);
+            projectRow.appendChild(deleteButton);
+            sidebarArea.appendChild(projectRow);
         }
     }
 
@@ -176,4 +197,5 @@ displayController.drawProjectLinks();
 
 displayController.drawTodos("Main");
 
+document.querySelector(".project-title").classList.add("current-project");
 document.querySelector(".todo-dialog-close").addEventListener("click", displayController.applyRenameDialog);
