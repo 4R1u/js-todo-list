@@ -27,6 +27,7 @@ const displayController = (function (doc) {
         description.classList.add("todo-desc");
         date.classList.add("todo-date");
         doneButton.classList.add("done-button");
+        doneButton.classList.add(`priority-${todo.priority}`);
         todoDiv.dataset.project = project;
         todoDiv.dataset.index = todoNum;
         doneButton.addEventListener("click", (e) => {
@@ -53,6 +54,11 @@ const displayController = (function (doc) {
             sidebarArea.appendChild(projectTitle);
             projectTitle.addEventListener("click", (e) => {
                 e.preventDefault();
+                doc.querySelectorAll(".project-title").forEach((i) => {
+                    i.classList.remove("current-project");
+                    if (i.textContent == project)
+                        i.classList.add("current-project");
+                });
                 drawTodos(project);
                 e.stopPropagation();
             });

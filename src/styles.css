@@ -1,6 +1,7 @@
 :root {
     --sidebar-color: snow;
     --button-color: red;
+    --button-color-light: linen;
     --button-color-hover: firebrick;
     --secondary-button-color: whitesmoke;
     --secondary-button-color-hover: lightgray;
@@ -48,10 +49,15 @@ button:focus {
 }
 
 .new-todo,
-.cancel-and-submit-buttons button:nth-child(2),
-.current-project {
+.cancel-and-submit-buttons button:nth-child(2) {
     background-color: var(--button-color);
     color: white;
+}
+
+.sidebar-projects>button.current-project,
+.sidebar-projects>button.current-project:focus {
+    background-color: var(--button-color-light);
+    color: black;
 }
 
 .new-todo:hover,
@@ -156,4 +162,25 @@ button {
 
 .add-project {
     width: 3em;
+}
+
+.priority-2,
+.priority-2:hover,
+.priority-2:focus {
+    background-color: blue;
+    color: white;
+}
+
+.priority-3,
+.priority-3:hover,
+.priority-3:focus {
+    background-color: yellow;
+    color: black;
+}
+
+.priority-4,
+.priority-4:hover,
+.priority-4:focus {
+    background-color: red;
+    color: white;
 }
