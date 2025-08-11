@@ -1,6 +1,25 @@
 import "./styles.css"
 
-const projects = { "Main": [] };
+let projects = { "Main": [] };
+
+const storageController = (function (storage) {
+    const pushStorage = function () {
+        storage.setItem("projects", JSON.stringify(projects));
+    }
+
+    const pullStorage = function () {
+        projects = JSON.parse(storage.getItem("projects"));
+    }
+
+    if (JSON.parse(storage.getItem("projects")) instanceof Object) {
+        pullStorage();
+    }
+    else {
+        pushStorage();
+    }
+
+    return { pushStorage, pullStorage };
+})(localStorage);
 
 const displayController = (function (doc) {
     let currentProject = "Main";
@@ -33,6 +52,7 @@ const displayController = (function (doc) {
         doneButton.addEventListener("click", (e) => {
             e.preventDefault();
             projects[project].splice(todoNum, 1);
+            storageController.pushStorage();
             drawTodos(currentProject);
             e.stopPropagation();
         });
@@ -73,6 +93,7 @@ const displayController = (function (doc) {
                     return;
                 }
                 delete projects[project];
+                storageController.pushStorage();
                 if (currentProject == project)
                     drawTodos("Main");
                 drawProjectLinks();
@@ -119,6 +140,7 @@ const displayController = (function (doc) {
         todo.description = doc.querySelector("#rename-dialog-desc").value;
         todo.dueDate = doc.querySelector("#rename-dialog-date").value;
         todo.priority = doc.querySelector("#rename-dialog-priority").value;
+        storageController.pushStorage();
         drawTodos(currentProject);
         doc.querySelector("dialog.todo-dialog").close();
         e.stopPropagation();
@@ -165,6 +187,7 @@ document.querySelector(".new-todo-dialog-bottom button[type=\"submit\"]").addEve
             document.querySelector("#date-input-dialog").value,
             document.querySelector("#priority-input-dialog").value
         ));
+    storageController.pushStorage();
     displayController.drawTodos(displayController.getCurrentProject());
     dialog.close();
     e.stopPropagation();
@@ -187,6 +210,7 @@ document.querySelector(".new-project-dialog-bottom button[type=\"submit\"]").add
     const dialog = document.querySelector("dialog.new-project-dialog");
     if (undefined == projects[document.querySelector("#new-project-name-input-dialog").value])
         projects[document.querySelector("#new-project-name-input-dialog").value] = [];
+    storageController.pushStorage();
     displayController.drawTodos(document.querySelector("#new-project-name-input-dialog").value);
     displayController.drawProjectLinks();
     dialog.close();
